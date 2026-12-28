@@ -67,7 +67,7 @@ function refresh() {
     ['Each plate', `${mm(g.tileSize(o.nx))} × ${mm(g.tileSize(o.ny))} mm`],
     ['Stack height', `${mm(g.stackHeight(o.stack))} mm`],
     ['Filament changes', String(2 * (o.stack - 1))],
-    ['Bed hold', o.ears ? 'Ears' : g.brimFits(o) ? 'Automatic brim' : 'None. No room for a brim'],
+    ['Bed hold', o.ears ? (g.brimFits(o) ? 'Ears' : 'Ears, cut short at the bed edge') : g.brimFits(o) ? 'Automatic brim' : 'None. No room for a brim'],
   ];
   $('facts').innerHTML = facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
   try { localStorage.setItem(KEY, JSON.stringify(o)); } catch {}
