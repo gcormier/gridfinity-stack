@@ -8,7 +8,9 @@ export const MAX_STACK = 20;
 export const BED_MARGIN = 1;        // keep this far from the bed edge
 export const EAR_R = 7.5;
 export const EAR_H = 0.2;           // one layer
-export const TOWER = 24;            // tower footprint Bambu Studio reports, without brim
+// Outer size of the prime tower, without brim. With rib wall on, Bambu Studio ignores the width setting
+// and sizes the tower from the purge volumes, so this is measured from a sliced project.
+export const TOWER = 29.4;
 export const TOWER_BRIM = 2;
 
 const R = 4;                        // socket corner radius at the 42 mm line

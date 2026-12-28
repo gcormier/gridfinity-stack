@@ -51,7 +51,9 @@ test('limits follow the bed', () => {
 });
 test('tower sits in a cell for odd and even grids', () => {
   assert.equal(g.towerCell(5), 0); assert.equal(g.towerCell(4), 21);
-  assert.ok(g.TOWER + 2 * g.TOWER_BRIM < 36.3);
+  assert.ok(g.TOWER + 2 * g.TOWER_BRIM < 36.3 - 2);
+  const t = g.towerPosition(opt(5, 5, 10)); assert.ok(Math.abs(t.x - 113.3) < 1e-9 && Math.abs(t.y - 113.3) < 1e-9);
+  assert.ok(Math.abs(g.towerPosition(opt(4, 5, 10)).x - 134.3) < 1e-9);
 });
 test('peanuts cover the largest layout', () => { assert.ok(g.peanutCount(opt(5, 5, 10)) >= 52); assert.equal(g.peanutCount(opt(1, 1, 5)), 0); });
 test('template holds two filaments and nothing personal', async () => {
