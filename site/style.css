@@ -1,0 +1,53 @@
+:root {
+  --paper: #f1f3f2; --ink: #20262b; --soft: #59636b; --line: #c9d0d1; --card: #fff;
+  --petg: #2b3238; --pla: #c93a2a; --ear: #5b8fa8; --bed: #dfe4e3; --bedline: #cdd4d3; --focus: #1f6f94;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #171b1e; --ink: #e8ecec; --soft: #a1acb1; --line: #394147; --card: #1f2529;
+    --petg: #aab6bb; --pla: #ec6a57; --ear: #6fa9c4; --bed: #252c31; --bedline: #313a40; --focus: #7cc3e2; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; }
+header, main, .notes, footer { max-width: 1080px; margin-inline: auto; padding-inline: 24px; }
+header { padding-top: 40px; }
+h1 { margin: 0; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.1; letter-spacing: -.02em; font-weight: 700; }
+header p { max-width: 56ch; margin: 10px 0 0; color: var(--soft); font-size: 1.08rem; }
+main { display: grid; grid-template-columns: minmax(300px, 360px) 1fr; gap: 40px; padding-block: 32px 48px; align-items: start; }
+fieldset { border: 0; border-top: 1px solid var(--line); margin: 0 0 24px; padding: 14px 0 0; display: grid; gap: 14px; min-width: 0; }
+legend { float: left; width: 100%; padding: 0; font-weight: 650; }
+legend + * { clear: both; }
+label { display: grid; gap: 5px; }
+.choice { grid-template-columns: 20px 1fr; gap: 10px; align-items: start; line-height: 1.4; }
+.choice input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--pla); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+[hidden] { display: none !important; }
+input[type=number] { width: 100%; font: inherit; font-variant-numeric: tabular-nums; padding: 9px 11px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 6px; }
+input[aria-invalid=true] { border-color: var(--pla); }
+.unit { display: flex; align-items: center; gap: 8px; color: var(--soft); }
+.hint { margin: -6px 0 0; color: var(--soft); font-size: .92rem; }
+button { width: 100%; min-height: 46px; font: inherit; font-weight: 650; border-radius: 6px; cursor: pointer; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); }
+button.second { margin-top: 10px; background: transparent; color: var(--ink); }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+#problem { color: var(--pla); margin: 0 0 12px; } #problem:empty { display: none; }
+#status { min-height: 1.5em; margin: 10px 0 0; color: var(--soft); }
+.view { position: sticky; top: 24px; min-width: 0; }
+#plan { display: block; width: 100%; max-height: 66vh; }
+.key { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 14px 0 0; padding: 0; color: var(--soft); font-size: .92rem; }
+.key li { display: flex; align-items: center; gap: 8px; }
+.key i { width: 14px; height: 14px; border-radius: 3px; }
+.k-plate { background: var(--petg); } .k-tower { background: var(--pla); } .k-ear { background: var(--ear); }
+dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 14px 24px; margin: 20px 0 0; border-top: 1px solid var(--line); padding-top: 14px; }
+dt { color: var(--soft); font-size: .92rem; } dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.notes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 48px; padding-block: 36px; border-top: 1px solid var(--line); }
+.notes > :last-child { grid-column: 1 / -1; }
+.notes > :last-child ul { columns: 2; column-gap: 48px; } .notes > :last-child li { break-inside: avoid; }
+h2 { font-size: 1.15rem; margin: 0 0 10px; } .notes p { margin: 0 0 12px; } .notes ul, .notes ol { margin: 0 0 12px; padding-left: 20px; } .notes li { margin-bottom: 7px; }
+.warn { border: 1px solid var(--pla); border-radius: 6px; padding: 12px 14px; }
+a { color: inherit; text-underline-offset: 3px; }
+footer { padding-block: 20px 40px; color: var(--soft); font-size: .92rem; }
+@media (max-width: 800px) {
+  main, .notes { grid-template-columns: minmax(0, 1fr); } main { gap: 28px; }
+  .view { position: static; } .notes > :last-child ul { columns: 1; }
+}

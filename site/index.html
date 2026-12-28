@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gridfinity Stack</title>
+<meta name="description" content="Generate a stack of Gridfinity baseplates that prints in one job and peels apart. Runs in your browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 2h12v3H2zM2 7h12v3H2zM2 12h12v2H2z' fill='%23262b30'/><path d='M2 5h12v2H2zM2 10h12v2H2z' fill='%23cf3f2e'/></svg>">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="generator.js">
+</head>
+<body>
+<header>
+  <h1>Gridfinity Stack</h1>
+  <p>Print a whole stack of baseplates in one job, peel them apart, and join them with peanuts pressed in from underneath.</p>
+</header>
+
+<main>
+  <form id="form" autocomplete="off">
+    <fieldset>
+      <legend>Printer</legend>
+      <label class="choice"><input type="radio" name="printer" value="p2s" checked><span><b>Bambu Lab P2S</b> with an AMS. Opens with PETG and PLA settings ready.</span></label>
+      <label class="choice"><input type="radio" name="printer" value="other"><span><b>Another printer.</b> Enter your bed size and add the settings yourself.</span></label>
+      <div class="pair" id="bed" hidden>
+        <label>Bed width <span class="unit"><input type="number" id="bedX" min="44" max="1000" step="1" value="256" inputmode="numeric"> mm</span></label>
+        <label>Bed depth <span class="unit"><input type="number" id="bedY" min="44" max="1000" step="1" value="256" inputmode="numeric"> mm</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Plates</legend>
+      <div class="pair">
+        <label>Cells wide <input type="number" id="nx" min="1" step="1" value="5" inputmode="numeric"></label>
+        <label>Cells deep <input type="number" id="ny" min="1" step="1" value="5" inputmode="numeric"></label>
+      </div>
+      <p class="hint" id="limit"></p>
+      <label>Plates in the stack <input type="number" id="stack" min="1" max="20" step="1" value="10" inputmode="numeric"></label>
+      <label class="choice"><input type="checkbox" id="ears"><span><b>Elephant ears.</b> One-layer discs that hold the bottom plate's corners down. Trim them off afterward. They replace the brim.</span></label>
+    </fieldset>
+
+    <p id="problem" role="alert"></p>
+    <button type="submit" id="go">Download stack</button>
+    <button type="button" id="nuts" class="second">Download peanuts</button>
+    <p id="status" role="status"></p>
+  </form>
+
+  <section class="view" aria-label="Preview">
+    <svg id="plan" role="img" aria-labelledby="planname"><title id="planname">Top view of the bed</title></svg>
+    <ul class="key">
+      <li><i class="k-plate"></i>Plate</li>
+      <li><i class="k-tower"></i><span id="towerkey">Prime tower</span></li>
+      <li id="earkey"><i class="k-ear"></i>Ears</li>
+    </ul>
+    <dl id="facts"></dl>
+  </section>
+</main>
+
+<section class="notes">
+  <div id="p2snotes">
+    <h2>Printing on the P2S</h2>
+    <ol>
+      <li>Open the file as a project in Bambu Studio. Filament 1 is PETG for the plates, filament 2 is PLA for the separators.</li>
+      <li>Map both to your AMS slots, then slice. Keep supports off.</li>
+      <li>In the preview, check that the prime tower stands clear of the cell walls.</li>
+      <li>Print with the door and lid closed. Let the stack cool, then peel the plates apart.</li>
+    </ol>
+    <p class="warn"><b>Bed temperature warning is off in this project.</b> Both filaments' softening temperature is set to 55 °C so the P2S recirculates warm air, which helps PETG stay flat. That also hides Bambu Studio's warning about a bed too hot for PLA. Don't reuse these filament settings for ordinary PLA prints.</p>
+  </div>
+  <div id="othernotes" hidden>
+    <h2>Settings to add yourself</h2>
+    <p>The file carries the infill and wall settings for each part. Bambu Studio and OrcaSlicer read them. The rest depends on your printer:</p>
+    <ul>
+      <li>Assign PETG to Plates and PLA to Separator. You need a printer that can change filament mid-print.</li>
+      <li>0.2 mm layers, including the first. Supports off.</li>
+      <li>Same bed temperature for both filaments: the PETG value.</li>
+      <li>Separator PLA: part fan 30 to 40 %, flow ratio 1.1, at least 8 s per layer.</li>
+      <li>Raise the purge volumes. Around 650 mm³ each way worked for black PETG and red PLA.</li>
+      <li>Drag the prime tower into the marked cell, or anywhere clear of the stack.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>How it comes apart</h2>
+    <p>PETG and PLA barely bond. Each 3.6 mm PETG plate is followed by a single 0.2 mm layer of PLA, and every second plate is upside down so that narrow faces meet narrow and wide meet wide.</p>
+    <p>Plates are a little shorter than the usual 4.65 mm. The sharp ridge on top is trimmed to give the next plate a flat strip to print on. Bins sit at the same height.</p>
+    <p>Print the peanuts in PETG, flat, with no supports. Turn two plates face down, butt them together and press a peanut into each socket across the seam.</p>
+  </div>
+  <div>
+    <h2>Credits</h2>
+    <p>The meshes here are generated from scratch. The ideas came from people who worked them out first:</p>
+    <ul>
+      <li><a href="https://makerworld.com/en/models/1927235">Gridfinity Lightweight Stackable Base Plates</a> by DJR Engineering. The peanut interlock, solid plates and the single flush separator layer.</li>
+      <li><a href="https://github.com/vit-ka/gridfinity-base-stacker">gridfinity-base-stacker</a> by vit-ka. Turning over every second plate, and PETG against PLA.</li>
+      <li><a href="https://github.com/yawkat/gridflock">GridFlock</a> by Jonas Konrad (yawkat), and the <a href="https://makerworld.com/en/models/3270233-gridflock-lightweight-lockable-gridfinity-plates">lightweight remix</a> by appleguru. Stacked printing and a second-filament separator in a generator.</li>
+      <li><a href="https://makerworld.com/models/1202049">openGrid lite stack multi material</a>, a remix of BlackjackDuck's openGrid lite. Extra separator flow and a matched bed temperature.</li>
+      <li><a href="https://www.printables.com/model/1023598-gridfinity-baseplate-stack-16-high-for-bambu-with">16-high baseplate stack</a> by Filipe Laíns, from Joe Malovich's 4-high original.</li>
+      <li><a href="https://gridfinity.xyz">Gridfinity</a> by Zack Freedman.</li>
+      <li><a href="https://github.com/elalish/manifold">Manifold</a> builds the meshes. The P2S settings start from <a href="https://github.com/bambulab/BambuStudio">Bambu Studio</a>'s own profiles.</li>
+    </ul>
+    <p>None of them are involved in or endorse this page.</p>
+  </div>
+</section>
+<footer>Everything runs in your browser. Nothing is uploaded. <a href="https://github.com/gcormier/gridfinity-stack">Source on GitHub</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
