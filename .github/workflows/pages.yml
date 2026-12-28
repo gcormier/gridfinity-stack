@@ -22,6 +22,11 @@ jobs:
         with:
           node-version: 22
       - run: node --test
+      - name: Stamp file URLs so browsers never mix old and new versions
+        run: |
+          cd site
+          sed -i -E 's#(style\.css|app\.js|generator\.js|worker\.js|p2s\.json)(["'"'"'])#\1?v='"${GITHUB_SHA::8}"'\2#g' index.html app.js worker.js
+          grep -n "?v=" index.html app.js worker.js
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
